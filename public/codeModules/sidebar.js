@@ -5,7 +5,7 @@ import {renderMessage, marked} from "./chat.js"
 import {setupCampaignAdmin} from "./campaign.js"
 import {newBoard} from "./board.js"
 import { roleCall } from "./roleCall.js";
-import {renderCalendar} from "./meetingSchedule.js"
+import {renderCalendar} from "./calender.js"
 
 
 function hideFeatureHTML() {
@@ -451,13 +451,16 @@ export async function renderTool(id) {
             await roleCall();
             break
 
-        case "meetingSchedule":
-            const meetingClone = document.getElementById("meetingScheduleUI")
-            meetingClone.querySelector("#calender")[0].id = "calendar"
-            meetingClone.hidden = true;
-            renderCalendar()
-            break
+        case "meetingSchedule": {
+            const template = document.getElementById("meetingScheduleUI");
+            const calendarUI = template.content.cloneNode(true);
+
+            mainContentArea.replaceChildren(calendarUI);
+
+            renderCalendar();
+            break;
         }
+    }
 }
 
 const toggleButton = document.getElementById("toggle-btn")
