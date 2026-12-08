@@ -13,7 +13,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
     <link rel="icon" type="image/png" href="/favicon.png">
+
+    <!--Eruda-->
     <script src="//cdn.jsdelivr.net/npm/eruda"></script>
+
+    <!--Calender-->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/all/global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/global.js"></script>
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/skeleton.css' rel='stylesheet' />
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/theme.css' rel='stylesheet' />
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@7.1.5/themes/monarch/palettes/purple.css' rel='stylesheet' />
 </head>
 
 <body>
@@ -532,8 +541,9 @@
         <template id="meetingScheduleUI">
             <div>
                 <div class="MS_everyUser">
-                    <div class="inline"><pre>Next meeting: </pre><p class="nextMeetingDate"></p></div>
-                    <div class="meetingNotes"></div>
+                    <div class="calender"></div>
+                    <button class="cal_next">Next</button>
+                    <button class="cal_back">Back</button>
                 </div>
                 <div class="MS_officer"></div>
             </div>

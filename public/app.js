@@ -5,6 +5,8 @@ import {state} from "./codeModules/state.js"
 import {checkUser} from "./codeModules/auth.js"
 import {getMyFeatures} from "./codeModules/sidebar.js"
 import {checkSignIn} from "./codeModules/geolocation_sign_in.js"
+import {setupCalender} from "./codeModules/geolocation_sign_in.js"
+
 
 import "./codeModules/chat.js";
 import "./codeModules/campaign.js";
@@ -17,3 +19,4 @@ import "./codeModules/roleCall.js";
 await checkUser()
 checkSignIn()
 await getMyFeatures()
+setupCalender()

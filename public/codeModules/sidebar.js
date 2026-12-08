@@ -58,18 +58,18 @@ async function loadSidebar(data) {
             state.activeFeature = data.id;
             await renderChat(data.id, false);
             break;
-case "campaign":
-    campaignUI.hidden = false;
-    mainContentArea.appendChild(campaignUI);
-     setMainContentArea(campaignUI);
+        case "campaign":
+            campaignUI.hidden = false;
+            mainContentArea.appendChild(campaignUI);
+            setMainContentArea(campaignUI);
 
-    state.activeFeature = data.id;
+            state.activeFeature = data.id;
 
-    await renderChat(data.id, false);
+            await renderChat(data.id, false);
 
-    setupCampaignAdmin(data);
+            setupCampaignAdmin(data);
 
-    break;
+            break;
         case "conversation":
             state.activeFeature = "conversation";
 
@@ -452,10 +452,10 @@ export async function renderTool(id) {
             break
 
         case "meetingSchedule":
-            const MS_UI = document.getElementById("meetingScheduleUI").content.cloneNode(true)
-            const nextDate = getNextMeetingDate().toDateString()
-            MS_UI.querySelector(".nextMeetingDate").innerText = nextDate
-            MS_UI.hidden = false;
+            const meetingClone = document.getElementById("meetingScheduleUI")
+            meetingClone.querySelector("#calender")[0].id = "calendar"
+            meetingClone.hidden = true;
+            renderCalendar()
             break
         }
 }
