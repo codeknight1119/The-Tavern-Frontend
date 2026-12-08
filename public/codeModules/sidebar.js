@@ -5,7 +5,7 @@ import {renderMessage, marked} from "./chat.js"
 import {setupCampaignAdmin} from "./campaign.js"
 import {newBoard} from "./board.js"
 import { roleCall } from "./roleCall.js";
-import {getNextMeetingDate} from "./meetingSchedule.js"
+import {renderCalendar} from "./meetingSchedule.js"
 
 
 function hideFeatureHTML() {
