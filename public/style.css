@@ -1076,3 +1076,30 @@ dropdown-btn i {
     flex: 1 1 auto;
     min-height: 0;
 }
+
+
+/* Keep the calendar's flex item measurable so FullCalendar's 100% height
+   resolves to the available page space instead of collapsing to its content. */
+.mainArea:has(.MS_everyUser) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.mainArea:has(.MS_everyUser) > div {
+    flex: 1 1 0;
+    height: 100%;
+    min-height: 0;
+}
+
+.MS_everyUser {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+#calendar {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+}
