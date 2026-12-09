@@ -26,4 +26,5 @@ export function renderCalendar () {
     })
 
     calendar.render();
+    requestAnimationFrame(() => calendar.updateSize());
 }
