@@ -1129,7 +1129,12 @@ dropdown-btn i {
     background: #38271f !important;
 }
 
-#calendar .fc-col-header-cell-cushion,
+#calendar .fc-col-header-cell-cushion {
+    color: #d4af37 !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+}
+
 #calendar .fc-daygrid-day-number,
 #calendar .fc-daygrid-day a {
     color: var(--text-clr, #fff) !important;
@@ -1168,12 +1173,17 @@ dropdown-btn i {
 
 #calendar .fc-event,
 #calendar .fc-daygrid-event {
-    background: #8b642f !important;
-    border-color: #d4af37 !important;
-    color: #fff !important;
+    background: #d4af37 !important;
+    border: 2px solid #f2d675 !important;
+    border-radius: 5px !important;
+    color: #38271f !important;
+    padding: 2px 4px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 #calendar .fc-event-title,
-#calendar .fc-event-time {
-    color: #fff !important;
+#calendar .fc-event-time,
+#calendar .fc-daygrid-event .fc-event-title {
+    color: #38271f !important;
+    font-weight: 600;
 }
