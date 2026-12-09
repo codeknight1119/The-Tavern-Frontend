@@ -1103,3 +1103,77 @@ dropdown-btn i {
     height: 0;
     min-height: 0;
 }
+
+
+/* FullCalendar Tavern palette overrides */
+#calendar,
+#calendar .fc,
+#calendar .fc-view,
+#calendar .fc-scrollgrid,
+#calendar .fc-scrollgrid-section,
+#calendar .fc-scrollgrid-section > td,
+#calendar .fc-daygrid-body,
+#calendar .fc-daygrid-day,
+#calendar .fc-col-header-cell {
+    background: var(--base-clr, #5C4033) !important;
+    color: var(--text-clr, #fff) !important;
+}
+
+#calendar .fc-scrollgrid,
+#calendar .fc-scrollgrid td,
+#calendar .fc-scrollgrid th {
+    border-color: var(--line-clr, #d4af37) !important;
+}
+
+#calendar .fc-col-header-cell {
+    background: #38271f !important;
+}
+
+#calendar .fc-col-header-cell-cushion,
+#calendar .fc-daygrid-day-number,
+#calendar .fc-daygrid-day a {
+    color: var(--text-clr, #fff) !important;
+}
+
+#calendar .fc-day-other {
+    background: #493329 !important;
+}
+
+#calendar .fc-day-other .fc-daygrid-day-number {
+    color: rgba(255,255,255,.48) !important;
+}
+
+#calendar .fc-day-today {
+    background: rgba(212,175,55,.18) !important;
+}
+
+#calendar .fc-button,
+#calendar .fc-button-primary {
+    background: #38271f !important;
+    border-color: var(--line-clr, #d4af37) !important;
+    color: var(--text-clr, #fff) !important;
+    box-shadow: none !important;
+}
+
+#calendar .fc-button:hover,
+#calendar .fc-button-primary:hover {
+    background: #6b4a2f !important;
+    color: #fff !important;
+}
+
+#calendar .fc-button:focus,
+#calendar .fc-button-primary:focus {
+    box-shadow: 0 0 0 2px rgba(212,175,55,.35) !important;
+}
+
+#calendar .fc-event,
+#calendar .fc-daygrid-event {
+    background: #8b642f !important;
+    border-color: #d4af37 !important;
+    color: #fff !important;
+}
+
+#calendar .fc-event-title,
+#calendar .fc-event-time {
+    color: #fff !important;
+}
