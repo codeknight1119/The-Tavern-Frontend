@@ -936,3 +936,22 @@ dropdown-btn i {
     align-items: stretch;
     flex-wrap: nowrap;
 }
+
+/* DM initiative tracker */
+.initiative-tracker { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line-clr); }
+.initiative-tracker h3 { color: var(--accent-clr); margin: 0 0 .75rem; }
+.initiative-add-form, .initiative-turn-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: .65rem 0; }
+.initiative-add-form input, .initiative-row input { min-width: 0; width: 5.25rem; padding: .35rem; }
+.initiative-add-form .initiative-new-name { flex: 1 1 9rem; width: auto; }
+.initiative-status { min-height: 1.2em; color: var(--accent-clr); }
+.initiative-row { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; padding: .65rem; margin: .35rem 0; border: 1px solid var(--line-clr); border-radius: 6px; }
+.initiative-row.is-current-turn { border: 2px solid var(--accent-clr); background: var(--hover-clr); box-shadow: 0 0 0 1px var(--accent-clr); }
+.initiative-row.is-hidden-creature { opacity: .55; }
+.initiative-name { flex: 1 1 8rem; }
+.initiative-visible-label-wrap { display: flex; align-items: center; gap: .25rem; }
+.initiative-visible-label-wrap input { width: auto; }
+.initiative-empty { opacity: .75; }
+.bossBar { border-bottom: 1px solid var(--line-clr); padding: .5rem 0; }
+.bossBar .inline { display: flex; align-items: center; gap: .5rem; margin: .3rem 0; }
+.bossBar input[type="number"] { width: 6rem; }
+@media (max-width: 600px) { .initiative-row { align-items: flex-start; } .initiative-name { flex-basis: 100%; } }

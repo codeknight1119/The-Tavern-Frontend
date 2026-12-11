@@ -365,40 +365,54 @@
                 </summary>
 
                 <div class="campaignAdmin-dropdown-content">
-                <a class="PSB_link">Open Player Screen</a>
+                <a class="PSB_link" target="_blank" rel="noopener">Open Player Screen</a>
                 <hr>
-                <button class="PSB_newBossbar">New bossbar</button>
-                <hr>
+                <button class="PSB_newBossbar" type="button">New bossbar</button>
                 <div class="bossBarHolder"></div>
+
+                <section class="initiative-tracker">
+                    <h3>Initiative Tracker</h3>
+                    <form class="initiative-add-form">
+                        <input class="initiative-new-name" type="text" placeholder="Creature name" required>
+                        <input class="initiative-new-score" type="number" placeholder="Initiative" step="any" required>
+                        <input class="initiative-new-hp" type="number" placeholder="Current HP" min="0" required>
+                        <input class="initiative-new-max-hp" type="number" placeholder="Max HP" min="0" required>
+                        <button type="submit">Add Creature</button>
+                    </form>
+                    <div class="initiative-turn-controls">
+                        <button class="initiative-previous" type="button">Previous Turn</button>
+                        <button class="initiative-next" type="button">Next Turn</button>
+                    </div>
+                    <p class="initiative-status" aria-live="polite"></p>
+                    <div class="initiative-list"></div>
+                </section>
 
                 <template class="playerScreenTemplate">
                     <div class="bossBar">
+                        <div class="inline"><label>Title: <input type="text" class="PSB_title"></label></div>
+                        <div class="inline"><label>Shown on player screen <input type="checkbox" class="PSB_shown"></label></div>
+                        <div class="inline"><label>Max HP: <input type="number" class="PSB_maxHP" min="0"></label></div>
+                        <div class="inline"><label>Current HP: <input type="number" class="PSB_current" min="0"></label></div>
+                        <div class="inline"><label>Initiative: <input type="number" class="PSB_initiative" step="any"></label></div>
                         <div class="inline">
-                            <pre>Title: </pre>
-                            <input type="text" class="PSB_title">
+                            <button class="PSB_changeHP_btn" type="button">Add/Subtract HP</button>
+                            <input type="number" class="PSB_changeHP_amt" aria-label="HP adjustment">
                         </div>
+                        <button class="PSB_remove" type="button">Remove</button>
+                    </div>
+                </template>
 
-                        <div class="inline">
-                            <pre>Shown: </pre>
-                            <input type="checkbox" class="PSB_shown">
-                        </div>
-
-                        <div class="inline">
-                            <pre>Max HP: </pre>
-                            <input type="number" class="PSB_maxHP">
-                        </div>
-
-                        <div class="inline">
-                            <pre>Current HP: </pre>
-                            <input type="number" class="PSB_current">
-                        </div>
-
-                        <div class="inline">
-                            <button class="PSB_changeHP_btn">Add/Subtract</button>
-                            <input type="number" class="PSB_changeHP_amt">
-                        </div>
-
-                        <button class="PSB_remove">Remove</button>
+                <template class="initiativeCreatureTemplate">
+                    <div class="initiative-row">
+                        <strong class="initiative-name"></strong>
+                        <label>Init <input class="initiative-score" type="number" step="any"></label>
+                        <label>HP <input class="initiative-hp" type="number" min="0"></label>
+                        <label>Max <input class="initiative-max-hp" type="number" min="0"></label>
+                        <label class="initiative-visible-label-wrap">
+                            <input class="initiative-visible" type="checkbox">
+                            <span class="initiative-visible-label"></span>
+                        </label>
+                        <button class="initiative-remove" type="button">Remove</button>
                     </div>
                 </template>
 
