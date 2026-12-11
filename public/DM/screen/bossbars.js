@@ -45,3 +45,5 @@ function updateBoards(id, changeType, doc) {
         }
     }
 }
+
+FirebaseUtils.listenForDocUpdatesInCollection(`/campaigns/${campaignId}/DMBoard`, updateBoards)
