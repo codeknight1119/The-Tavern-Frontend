@@ -6,3 +6,9 @@
     --accent-clr: gold;
     --secondary-text-clr: brown;
 }
+
+hr {
+  border: none;
+  height: 2px;
+  background-color: var(--line-clr);
+}
