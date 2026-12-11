@@ -195,10 +195,28 @@ async getDocuments(path, l, docParam, arrayFilter) {
     }
 
     listenForNewDocInCollection(path, callback) {
-        const docQuery = query(collection(this.db, path), where('timestamp', '>', Date.now()));
+        const docQuery = query(
+            collection(this.db, path),
+            where("timestamp", ">", Date.now())
+        );
+
         return onSnapshot(docQuery, (snap) => {
             snap.docChanges().forEach(change => {
-                if (change.type === 'added') callback(change.doc.data());
+                if (change.type === "added") {
+                    callback(change.doc.data());
+                }
+            });
+        });
+    }
+    
+    listenForDocUpdatesInCollection(path, callback) {
+        return onSnapshot(collection(this.db, path), (snap) => {
+            snap.docChanges().forEach(change => {
+                callback(
+                    change.doc.id,
+                    change.type,
+                    change.doc.data()
+                );
             });
         });
     }

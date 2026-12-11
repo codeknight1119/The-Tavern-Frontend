@@ -2,6 +2,7 @@ import {state} from "./state.js";
 import {fetchServer} from "./backend.js";
 import {checkUserManifest} from "./userManifest.js";
 import { sidebar } from "./dom.js";
+import { setBossBarCampaign } from "./bossBarManager.js"; //Not here forever, just temp (hopefully)
 
 document.getElementById("campaignAdmin-close").addEventListener("click", () => {
     document.getElementById("campaignAdminUI").hidden = true;
@@ -146,6 +147,8 @@ export function setupCampaignAdmin(campaign) {
 
     state.activeCampaignAdminId = null;
     adminUI.hidden = true;
+
+    setBossBarCampaign(campaign?.DM === true ? campaign.id : null);
 
     if (!campaign || campaign.DM !== true) return;
 
