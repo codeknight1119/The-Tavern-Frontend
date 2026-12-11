@@ -22,3 +22,29 @@ progress{
     width: 100vw;
 
 }
+
+/* Keep active bossbars visible at the top while the player screen scrolls. */
+#bossbars {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    box-sizing: border-box;
+    padding: .5rem 1rem;
+    background: var(--base-clr);
+}
+
+#bossbars .bossBarHolder {
+    width: 100%;
+    margin: 0 auto .65rem;
+}
+
+#bossbars .BB_title {
+    margin: .25rem 0;
+}
+
+#bossbars .BB_progress {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+}
