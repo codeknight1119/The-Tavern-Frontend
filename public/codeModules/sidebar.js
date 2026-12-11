@@ -25,15 +25,12 @@ export function listenToConversation(conversationId) {
 
     const unsubscribe = FirebaseUtils.listenForNewDocInCollection(
         `/conversations/${conversationId}/messages`,
-        (id, changeType, data) => {
-            // Ignore messages from another chat.
-            if (conversationId !== state.activeChat) return;
+            (data) => {
+                if (conversationId !== state.activeChat) return;
+                if (data.uid === state.user.uid) return;
 
-            // We already render our own message optimistically.
-            if (data.uid === state.user.uid) return;
-
-            renderMessage(data);
-        }
+                renderMessage(data);
+            }
     );
 
     state.conversationListeners.set(conversationId, unsubscribe);
