@@ -1,0 +1,11 @@
+@import "../../cssVars.css";
+
+body{
+    background-color: var(--base-clr);
+    display: flex;
+    flex-direction: column;
+}
+
+.bossBarHolder{
+    width: 100%;
+}
