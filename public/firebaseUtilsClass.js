@@ -71,7 +71,14 @@ export class Firebase {
             return docSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
         } catch (e) { console.log(e); throw e; }
     }
-    listenForNewDocInCollection(path, callback) { const docQuery = query(collection(this.db, path), where('timestamp', '>', Date.now())); return onSnapshot(docQuery, (snap) => { snap.docChanges().forEach(change => { if (change.type === 'added') callback(change.doc.data()); }); }); }
+    listenForNewDocInCollection(path, callback) {
+        const docQuery = query(collection(this.db, path), where('timestamp', '>', Date.now()));
+        return onSnapshot(docQuery, (snap) => {
+            snap.docChanges().forEach(change => {
+                callback(change.doc.id,change.type,change.doc.data());
+            });
+        });
+    }
     async deleteDocument(path) { try { return await deleteDoc(doc(this.db, path)); } catch (e) { console.error(e); throw e; } }
     isSignedIn() { return new Promise((resolve, reject) => { try { const unsubscribe = this.auth.onAuthStateChanged((user) => { unsubscribe(); if (user) resolve({ user, isNew: user.metadata.creationTime === user.metadata.lastSignInTime }); else resolve(null); }, (error) => reject(error)); } catch (e) { console.error('error + ' + JSON.stringify(e)); reject(e); } }); }
     async logout() { try { await signOut(this.auth); } catch (e) { console.error('logout error: ' + JSON.stringify(e)); throw e; } }
