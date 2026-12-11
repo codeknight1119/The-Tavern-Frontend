@@ -25,7 +25,7 @@ export function listenToConversation(conversationId) {
 
     const unsubscribe = FirebaseUtils.listenForNewDocInCollection(
         `/conversations/${conversationId}/messages`,
-        (id, data, changeType) => {
+        (id, changeType, data) => {
             // Ignore messages from another chat.
             if (conversationId !== state.activeChat) return;
 
