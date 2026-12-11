@@ -1,8 +1,6 @@
 
 import { FirebaseUtils } from "../firebaseUtils.js";
 
-const token = await FirebaseUtils.auth.currentUser.getIdTokenResult();
-console.log(token.claims);
 
 const bossBarHolder = document.querySelector(
     "#campaignAdminUI .bossBarHolder"
