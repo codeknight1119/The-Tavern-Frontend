@@ -24,7 +24,7 @@ bossBarHolder?.addEventListener("click", handleBossBarClick);
 // Called by campaign.js when a campaign is selected
 export function setBossBarCampaign(id) {
     campaignId = id;
-    document.querySelector("#PSB_link").setAttribute("href", `https://wchs-thetavern.web.app/public/DM/screen/?campaignId=${id}`);
+    document.querySelector(".PSB_link").setAttribute("href", `https://wchs-thetavern.web.app/public/DM/screen/?campaignId=${id}`);
 
     // Stop listening to the previous campaign
     if (unsubscribeBossBars) {
