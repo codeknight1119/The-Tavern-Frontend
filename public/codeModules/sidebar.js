@@ -5,7 +5,7 @@ import {renderMessage, marked} from "./chat.js"
 import {setupCampaignAdmin} from "./campaign.js"
 import {newBoard} from "./board.js"
 import { roleCall } from "./roleCall.js";
-import {getNextMeetingDate} from "./meetingSchedule.js"
+import {renderCalendar} from "./calender.js"
 
 
 function hideFeatureHTML() {
@@ -55,18 +55,18 @@ async function loadSidebar(data) {
             state.activeFeature = data.id;
             await renderChat(data.id, false);
             break;
-case "campaign":
-    campaignUI.hidden = false;
-    mainContentArea.appendChild(campaignUI);
-     setMainContentArea(campaignUI);
+        case "campaign":
+            campaignUI.hidden = false;
+            mainContentArea.appendChild(campaignUI);
+            setMainContentArea(campaignUI);
 
-    state.activeFeature = data.id;
+            state.activeFeature = data.id;
 
-    await renderChat(data.id, false);
+            await renderChat(data.id, false);
 
-    setupCampaignAdmin(data);
+            setupCampaignAdmin(data);
 
-    break;
+            break;
         case "conversation":
             state.activeFeature = "conversation";
 
@@ -448,13 +448,16 @@ export async function renderTool(id) {
             await roleCall();
             break
 
-        case "meetingSchedule":
-            const MS_UI = document.getElementById("meetingScheduleUI").content.cloneNode(true)
-            const nextDate = getNextMeetingDate().toDateString()
-            MS_UI.querySelector(".nextMeetingDate").innerText = nextDate
-            MS_UI.hidden = false;
-            break
+        case "meetingSchedule": {
+            const template = document.getElementById("meetingScheduleUI");
+            const calendarUI = template.content.cloneNode(true);
+
+            mainContentArea.replaceChildren(calendarUI);
+
+            renderCalendar();
+            break;
         }
+    }
 }
 
 const toggleButton = document.getElementById("toggle-btn")

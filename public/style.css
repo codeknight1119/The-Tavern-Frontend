@@ -936,3 +936,247 @@ dropdown-btn i {
     align-items: stretch;
     flex-wrap: nowrap;
 }
+
+/* =========================================================
+   CALENDAR
+   Keep the month view inside the available page area and
+   use The Tavern's brown, parchment, and gold palette.
+   ========================================================= */
+
+.mainArea:has(.MS_everyUser) {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.MS_everyUser {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    gap: 0.6rem;
+}
+
+.MS_everyUser #CalTitle {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.25rem 0;
+    color: var(--accent-clr);
+    font-family: "Cinzel", serif;
+    text-align: center;
+}
+
+#calendar {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    color: var(--text-clr);
+    --fc-border-color: rgba(255, 215, 0, 0.45);
+    --fc-page-bg-color: var(--base-clr);
+    --fc-neutral-bg-color: rgba(0, 0, 0, 0.16);
+    --fc-list-event-hover-bg-color: rgba(255, 215, 0, 0.12);
+    --fc-today-bg-color: rgba(255, 215, 0, 0.14);
+    --fc-event-bg-color: #8b642f;
+    --fc-event-border-color: var(--accent-clr);
+    --fc-event-text-color: #fff;
+    --fc-small-font-size: 0.82em;
+}
+
+#calendar .fc,
+#calendar .fc-view-harness,
+#calendar .fc-view-harness-active {
+    height: 100%;
+    min-height: 0;
+}
+
+#calendar .fc-scrollgrid,
+#calendar .fc-theme-standard td,
+#calendar .fc-theme-standard th {
+    border-color: var(--fc-border-color);
+}
+
+#calendar .fc-col-header-cell,
+#calendar .fc-daygrid-day {
+    background: rgba(0, 0, 0, 0.10);
+}
+
+#calendar .fc-col-header-cell-cushion,
+#calendar .fc-daygrid-day-number {
+    color: var(--text-clr);
+    text-decoration: none;
+    padding: 0.35rem;
+}
+
+#calendar .fc-day-other .fc-daygrid-day-number {
+    opacity: 0.45;
+}
+
+#calendar .fc-day-today {
+    background: var(--fc-today-bg-color) !important;
+}
+
+#calendar .fc-daygrid-day-frame {
+    min-height: 0;
+}
+
+#calendar .fc-event {
+    border: 1px solid var(--fc-event-border-color);
+    border-radius: 4px;
+    padding: 1px 3px;
+}
+
+.MS_everyUser > #cal_back,
+.MS_everyUser > #cal_next {
+    flex: 0 0 auto;
+    align-self: center;
+    min-width: 5.5rem;
+    margin: 0.1rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line-clr);
+    border-radius: 5px;
+    background: transparent;
+    color: var(--text-clr);
+    cursor: pointer;
+}
+
+.MS_everyUser > #cal_back:hover,
+.MS_everyUser > #cal_next:hover {
+    background: var(--hover-clr);
+    color: var(--accent-clr);
+}
+
+@media (max-width: 600px) {
+    .MS_everyUser {
+        gap: 0.35rem;
+    }
+
+    #calendar {
+        --fc-small-font-size: 0.72em;
+    }
+
+    #calendar .fc-col-header-cell-cushion,
+    #calendar .fc-daygrid-day-number {
+        padding: 0.2rem;
+    }
+}
+
+
+.mainArea:has(.MS_everyUser) > div {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+
+/* Keep the calendar's flex item measurable so FullCalendar's 100% height
+   resolves to the available page space instead of collapsing to its content. */
+.mainArea:has(.MS_everyUser) {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.mainArea:has(.MS_everyUser) > div {
+    flex: 1 1 0;
+    height: 100%;
+    min-height: 0;
+}
+
+.MS_everyUser {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+#calendar {
+    flex: 1 1 0;
+    height: 0;
+    min-height: 0;
+}
+
+
+/* FullCalendar Tavern palette overrides */
+#calendar,
+#calendar .fc,
+#calendar .fc-view,
+#calendar .fc-scrollgrid,
+#calendar .fc-scrollgrid-section,
+#calendar .fc-scrollgrid-section > td,
+#calendar .fc-daygrid-body,
+#calendar .fc-daygrid-day,
+#calendar .fc-col-header-cell {
+    background: var(--base-clr, #5C4033) !important;
+    color: var(--text-clr, #fff) !important;
+}
+
+#calendar .fc-scrollgrid,
+#calendar .fc-scrollgrid td,
+#calendar .fc-scrollgrid th {
+    border-color: var(--line-clr, #d4af37) !important;
+}
+
+#calendar .fc-col-header-cell {
+    background: #38271f !important;
+}
+
+#calendar .fc-col-header-cell-cushion {
+    color: #d4af37 !important;
+    font-weight: 700 !important;
+    text-decoration: none;
+}
+
+#calendar .fc-daygrid-day-number,
+#calendar .fc-daygrid-day a {
+    color: var(--text-clr, #fff) !important;
+}
+
+#calendar .fc-day-other {
+    background: #493329 !important;
+}
+
+#calendar .fc-day-other .fc-daygrid-day-number {
+    color: rgba(255,255,255,.48) !important;
+}
+
+#calendar .fc-day-today {
+    background: rgba(212,175,55,.18) !important;
+}
+
+#calendar .fc-button,
+#calendar .fc-button-primary {
+    background: #38271f !important;
+    border-color: var(--line-clr, #d4af37) !important;
+    color: var(--text-clr, #fff) !important;
+    box-shadow: none !important;
+}
+
+#calendar .fc-button:hover,
+#calendar .fc-button-primary:hover {
+    background: #6b4a2f !important;
+    color: #fff !important;
+}
+
+#calendar .fc-button:focus,
+#calendar .fc-button-primary:focus {
+    box-shadow: 0 0 0 2px rgba(212,175,55,.35) !important;
+}
+
+#calendar .fc-event,
+#calendar .fc-daygrid-event {
+    background: #d4af37 !important;
+    border: 2px solid #f2d675 !important;
+    border-radius: 5px !important;
+    color: #38271f !important;
+    padding: 2px 4px !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+#calendar .fc-event-title,
+#calendar .fc-event-time,
+#calendar .fc-daygrid-event .fc-event-title {
+    color: #38271f !important;
+    font-weight: 600;
+}
