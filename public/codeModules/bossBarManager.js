@@ -1,39 +1,111 @@
+
 import { FirebaseUtils } from "../firebaseUtils.js";
 
 const bossBarHolder = document.querySelector(
     "#campaignAdminUI .bossBarHolder"
 );
 
-const newBossBarBtn = document.querySelector(".PSB_newBossbar");
+const newBossBarBtn = document.querySelector(
+    "#campaignAdminUI .PSB_newBossbar"
+);
 
-newBossBarBtn.addEventListener("click", createBossBar);
-
-//bossBarHolder.addEventListener("click", handleBossBarClick);
-bossBarHolder.addEventListener("change", handleBossBarChange);
+const template = document.querySelector(".playerScreenTemplate");
 
 let campaignId = null;
+let unsubscribeBossBars = null;
 
-function setBossBarCampaign(id){ campaignId = id; }
+// Set up event listeners
+newBossBarBtn?.addEventListener("click", createBossBar);
+bossBarHolder?.addEventListener("change", handleBossBarChange);
+bossBarHolder?.addEventListener("click", handleBossBarClick);
 
-function createBossBar(documentId = null){
-    const fragment = template.content.cloneNode(true);
-    const row = fragment.querySelector(".bossBar");
 
-    if(id !== null){
-        row.dataset.id = documentId;
-    }else{
-        const id = Firebase.addDocument(`campaigns/${campaignId}/DMBoard`, {})
-        row.dataset.id = id;
+// Called by campaign.js when a campaign is selected
+export function setBossBarCampaign(id) {
+    campaignId = id;
+
+    // Stop listening to the previous campaign
+    if (unsubscribeBossBars) {
+        unsubscribeBossBars();
+        unsubscribeBossBars = null;
     }
 
-    bossBarHolder.appendChild(fragment);
+    bossBarHolder.innerHTML = "";
+
+    if (!campaignId) return;
+
+    // Listen for additions, modifications, and removals
+    unsubscribeBossBars = FirebaseUtils.listenForDocUpdatesInCollection(
+        `campaigns/${campaignId}/DMBoard`,
+        updateBossBars
+    );
 }
 
-function updateBossBar(id, data){
-    Firebase.updateDocument(`campaigns/${campaignId}/DMBoard/${id}`, data)
+
+// Create a new bossbar
+async function createBossBar() {
+    if (!campaignId) return;
+
+    const data = {
+        title: "New Bossbar",
+        shown: true,
+        maxHealth: 100,
+        progress: 100
+    };
+
+    await FirebaseUtils.addDocument(
+        `campaigns/${campaignId}/DMBoard`,
+        data
+    );
+
+    // The Firestore listener will add it to the UI.
 }
 
 
+// Handle Firestore changes
+function updateBossBars(id, type, data) {
+    if (type === "removed") {
+        const row = bossBarHolder.querySelector(
+            `[data-id="${id}"]`
+        );
+
+        row?.remove();
+        return;
+    }
+
+    let row = bossBarHolder.querySelector(
+        `[data-id="${id}"]`
+    );
+
+    // Create the element if it doesn't exist
+    if (!row) {
+        const fragment = template.content.cloneNode(true);
+        row = fragment.querySelector(".bossBar");
+
+        row.dataset.id = id;
+        bossBarHolder.appendChild(fragment);
+    }
+
+    // Update the UI with the Firestore data
+    row.querySelector(".PSB_title").value = data.title ?? "";
+    row.querySelector(".PSB_shown").checked = data.shown ?? false;
+    row.querySelector(".PSB_maxHP").value = data.maxHealth ?? 100;
+    row.querySelector(".PSB_current").value = data.progress ?? 0;
+}
+
+
+// Update a bossbar document
+function updateBossBar(id, data) {
+    if (!campaignId || !id) return;
+
+    return FirebaseUtils.updateDocument(
+        `campaigns/${campaignId}/DMBoard/${id}`,
+        data
+    );
+}
+
+
+// Handle changes to the inputs
 function handleBossBarChange(event) {
     const row = event.target.closest(".bossBar");
     if (!row) return;
@@ -62,5 +134,38 @@ function handleBossBarChange(event) {
         updateBossBar(id, {
             progress: Number(event.target.value)
         });
+    }
+}
+
+
+// Handle buttons inside each bossbar
+function handleBossBarClick(event) {
+    const row = event.target.closest(".bossBar");
+    if (!row) return;
+
+    const id = row.dataset.id;
+
+    // Add or subtract HP
+    if (event.target.matches(".PSB_changeHP_btn")) {
+        const amountInput = row.querySelector(".PSB_changeHP_amt");
+        const currentInput = row.querySelector(".PSB_current");
+
+        const amount = Number(amountInput.value);
+        const current = Number(currentInput.value);
+
+        if (!Number.isFinite(amount) || !Number.isFinite(current)) return;
+
+        updateBossBar(id, {
+            progress: Math.max(0, current + amount)
+        });
+
+        amountInput.value = "";
+    }
+
+    // Remove bossbar
+    if (event.target.matches(".PSB_remove")) {
+        FirebaseUtils.deleteDocument(
+            `campaigns/${campaignId}/DMBoard/${id}`
+        );
     }
 }

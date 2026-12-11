@@ -2,10 +2,7 @@ import {state} from "./state.js";
 import {fetchServer} from "./backend.js";
 import {checkUserManifest} from "./userManifest.js";
 import { sidebar } from "./dom.js";
-import {
-    initBossBarManager,
-    setBossBarCampaign
-} from "./bossBarManager.js"; //Not here forever, just temp (hopefully)
+import { setBossBarCampaign } from "./bossBarManager.js"; //Not here forever, just temp (hopefully)
 
 document.getElementById("campaignAdmin-close").addEventListener("click", () => {
     document.getElementById("campaignAdminUI").hidden = true;
