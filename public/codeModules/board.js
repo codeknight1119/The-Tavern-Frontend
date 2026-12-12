@@ -3,6 +3,14 @@ import {state} from "./state.js"
 import {mainContentArea} from "./dom.js"
 
 /*
+Newboard
+Inputs:
+    title: title for the board
+    body: body text for the board
+    optional) formLink: A link for a google form or other iframe for the form
+    id: Id for the board if re-creating. Leave null and it will genrate an id.
+
+Output: A board appeneded to the main content area.
 Used in sidebar.js where boards are constructed 
 */
 export async function newBoard(title, body, formLink, id = null) {
@@ -79,7 +87,6 @@ export async function newBoard(title, body, formLink, id = null) {
 
         delBtn.addEventListener("click", async () => {
             await FirebaseUtils.deleteDocument(path);
-            // 3. Use the direct reference we saved earlier to delete it from the UI
             boardRoot.remove();
         });
     }
@@ -88,7 +95,6 @@ export async function newBoard(title, body, formLink, id = null) {
     bodyText.innerHTML = body || "Type announcement";
     updateIframe()
 
-    // Prepend the finished fragment to your page
     mainContentArea.prepend(fragment);
 }
 
