@@ -137,51 +137,40 @@ document.getElementById("userSearchBttn").addEventListener("click", async () => 
             // ========================================
 
             let claims = val.claims || {};
+            let missingAuthAccount = false;
 
             /*
              * Name searches come from Firestore, so they do not
-             * contain claims. Get them from the backend.
-             *
-             * getNotAllowedUsers already includes claims, so
-             * don't make another request for those users.
+             * contain claims. A Firestore profile can outlive its
+             * Firebase Authentication account; keep rendering that
+             * profile, but prevent permission edits that cannot work.
              */
             if (searchUserDropdown.value === "searchName") {
 
-                console.log(
-                    "Getting claims for:",
-                    userUID
-                );
+                console.log("Getting claims for:", userUID);
 
-                const claimsResponse =
-                    await fetchServer(
+                try {
+                    const claimsResponse = await fetchServer(
                         "getUserClaims",
-                        {
-                            uid: userUID
-                        }
+                        { uid: userUID }
                     );
 
-                console.log(
-                    "Claims response:",
-                    claimsResponse
-                );
+                    console.log("Claims response:", claimsResponse);
 
-                if (!claimsResponse || claimsResponse.error) {
+                    if (!claimsResponse || claimsResponse.error) {
+                        throw new Error(claimsResponse?.error || "Could not retrieve user claims.");
+                    }
 
-                    console.error(
-                        "Failed to get claims for",
-                        userUID,
-                        claimsResponse
-                    );
-
-                    alert(
-                        claimsResponse?.error ||
-                        `Could not retrieve permissions for ${val["Real Name"]}.`
-                    );
-
-                    continue;
+                    claims = claimsResponse.claims || {};
+                } catch (error) {
+                    if (error.message?.includes("(404)")) {
+                        missingAuthAccount = true;
+                        claims = {};
+                        console.warn("User profile has no Firebase Authentication account:", userUID);
+                    } else {
+                        throw error;
+                    }
                 }
-
-                claims = claimsResponse.claims || {};
             }
 
 
@@ -217,7 +206,16 @@ document.getElementById("userSearchBttn").addEventListener("click", async () => 
 
             if (nameEl) {
                 nameEl.innerText =
-                    val["Real Name"] || val.realName || val.displayName || val.name || userUID
+                    val["Real Name"] || val.realName || val.displayName || val.name || userUID;
+            }
+
+            if (missingAuthAccount && nameEl) {
+                const warning = document.createElement("span");
+                warning.className = "user-auth-warning";
+                warning.innerText = " — No Firebase Authentication account; permissions cannot be edited.";
+                warning.style.color = "#b45309";
+                warning.style.display = "block";
+                nameEl.insertAdjacentElement("afterend", warning);
             }
 
 
@@ -391,6 +389,11 @@ document.getElementById("userSearchBttn").addEventListener("click", async () => 
                 );
 
             if (saveButton) {
+
+                if (missingAuthAccount) {
+                    saveButton.disabled = true;
+                    saveButton.title = "This profile has no Firebase Authentication account.";
+                }
 
                 saveButton.addEventListener(
                     "click",
