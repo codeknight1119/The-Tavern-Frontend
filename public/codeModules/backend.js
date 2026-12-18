@@ -1,6 +1,12 @@
 import {state} from "./state.js"
 import {setChatSendLocked} from "./chat.js"
+
 const backendUrl = "https://the-tavern-backend.onrender.com";
+const recoveryDelays = [2000, 4000, 8000, 16000];
+
+// All callers share one recovery sequence. This prevents a burst of failed
+// requests from creating a separate, endless /health polling loop per request.
+let serverRecoveryPromise = null;
 
 export async function fetchWithTimeout(url, options, timeout = 5000) {
     const controller = new AbortController();
@@ -12,21 +18,65 @@ export async function fetchWithTimeout(url, options, timeout = 5000) {
     }
 }
 
-export async function waitForServer() {
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+export function waitForServer() {
+    if (serverRecoveryPromise) {
+        return serverRecoveryPromise;
+    }
+
     const popup = document.getElementById("loading-popup");
     if (popup) popup.hidden = false;
 
-    while (true) {
-        try {
-            const healthResponse = await fetchWithTimeout(`${backendUrl}/health`, { method: "GET" });
-            if (healthResponse.ok) {
-                if (popup) popup.hidden = true;
-                return;
-            }
-        } catch (error) { }
+    serverRecoveryPromise = (async () => {
+        let lastError;
 
-        await new Promise(resolve => setTimeout(resolve, 5000));
-    }
+        try {
+            for (let attempt = 0; attempt <= recoveryDelays.length; attempt++) {
+                try {
+                    const healthResponse = await fetchWithTimeout(
+                        `${backendUrl}/health`,
+                        { method: "GET" }
+                    );
+
+                    if (healthResponse.ok) {
+                        return;
+                    }
+
+                    // A client error other than rate limiting is not likely
+                    // to be fixed by waiting, so fail instead of polling.
+                    if (healthResponse.status !== 429 && healthResponse.status < 500) {
+                        throw new Error(`Backend health check failed (${healthResponse.status}).`);
+                    }
+
+                    lastError = new Error(
+                        `Backend health check returned ${healthResponse.status}.`
+                    );
+                } catch (error) {
+                    lastError = error;
+                }
+
+                if (attempt < recoveryDelays.length) {
+                    await delay(recoveryDelays[attempt]);
+                }
+            }
+
+            throw new Error(
+                "The backend did not become available after several attempts. Please try again shortly.",
+                { cause: lastError }
+            );
+        } finally {
+            if (popup) popup.hidden = true;
+        }
+    })().finally(() => {
+        // Clear the shared promise on both success and failure so a later,
+        // deliberate request can attempt recovery again.
+        serverRecoveryPromise = null;
+    });
+
+    return serverRecoveryPromise;
 }
 
 export async function fetchServer(endpoint, postData) {
@@ -60,14 +110,13 @@ export async function fetchServer(endpoint, postData) {
     try {
         response = await makeRequest(false);
     } catch (error) {
-        // Network/timeout errors may mean Render is still waking up.
-        // Do not treat HTTP 401/403 as server availability problems.
+        // Fetch rejects for network/CORS failures and timeouts. Wait for the
+        // backend once, then retry this request once; never retry indefinitely.
         await waitForServer();
         response = await makeRequest(false);
     }
 
-    // If the token was stale, refresh it once and retry. This is deliberately
-    // limited to one retry so an actual authentication failure cannot loop.
+    // If the token was stale, refresh it once and retry.
     if (response.status === 401) {
         response = await makeRequest(true);
     }
@@ -83,8 +132,10 @@ export async function fetchServer(endpoint, postData) {
     if (!response.ok) {
         throw new Error(`Backend request failed (${response.status}).`);
     }
-    if(endpoint === "checkMessage"){
+
+    if (endpoint === "checkMessage") {
         setChatSendLocked(postData.conv, false);
     }
+
     return await response.json();
 }
