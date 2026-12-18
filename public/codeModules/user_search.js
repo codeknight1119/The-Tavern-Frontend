@@ -388,12 +388,22 @@ document.getElementById("userSearchBttn").addEventListener("click", async () => 
                     ".searched-save"
                 );
 
-            if (saveButton) {
-
-                if (missingAuthAccount) {
-                    saveButton.disabled = true;
-                    saveButton.title = "This profile has no Firebase Authentication account.";
+            if (missingAuthAccount) {
+                for (const control of [
+                    allowedEl,
+                    selectNewPerms,
+                    addRoleButton,
+                    revokeRoleButton,
+                    saveButton
+                ]) {
+                    if (control) {
+                        control.disabled = true;
+                        control.title = "This profile has no Firebase Authentication account.";
+                    }
                 }
+            }
+
+            if (saveButton) {
 
                 saveButton.addEventListener(
                     "click",
