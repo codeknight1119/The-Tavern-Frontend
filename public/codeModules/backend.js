@@ -35,18 +35,25 @@ export function waitForServer() {
 
         try {
             for (let attempt = 0; attempt <= recoveryDelays.length; attempt++) {
+                let healthResponse;
+
                 try {
-                    const healthResponse = await fetchWithTimeout(
+                    healthResponse = await fetchWithTimeout(
                         `${backendUrl}/health`,
                         { method: "GET" }
                     );
+                } catch (error) {
+                    // Network/CORS failures and timeouts may be temporary.
+                    lastError = error;
+                }
 
+                if (healthResponse) {
                     if (healthResponse.ok) {
                         return;
                     }
 
-                    // A client error other than rate limiting is not likely
-                    // to be fixed by waiting, so fail instead of polling.
+                    // Client errors other than rate limiting will not be
+                    // fixed by waiting, so fail immediately instead of polling.
                     if (healthResponse.status !== 429 && healthResponse.status < 500) {
                         throw new Error(`Backend health check failed (${healthResponse.status}).`);
                     }
@@ -54,8 +61,6 @@ export function waitForServer() {
                     lastError = new Error(
                         `Backend health check returned ${healthResponse.status}.`
                     );
-                } catch (error) {
-                    lastError = error;
                 }
 
                 if (attempt < recoveryDelays.length) {
@@ -64,7 +69,7 @@ export function waitForServer() {
             }
 
             throw new Error(
-                "The backend did not become available after several attempts. Please try again shortly.",
+                "The backend did not become available after several attempts.",
                 { cause: lastError }
             );
         } finally {
