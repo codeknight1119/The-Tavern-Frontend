@@ -31,6 +31,7 @@ export async function newBoard(title, body, formLink, id = null) {
 
     titleText.contentEditable = bodyText.contentEditable = isOfficer;
     officerTools.hidden = !isOfficer;
+    console.log("Officer tools shown is NOT:", isOfficer);
 
 
     let finalId = id;
