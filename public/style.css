@@ -936,3 +936,8 @@ dropdown-btn i {
     align-items: stretch;
     flex-wrap: nowrap;
 }
+
+/* Keep officer-only board controls hidden for non-officers. */
+.officer-tools[hidden] {
+    display: none !important;
+}
