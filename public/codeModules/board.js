@@ -30,7 +30,7 @@ export async function newBoard(title, body, formLink, id = null) {
     const iframe = fragment.querySelector(".form-iframe")
 
     titleText.contentEditable = bodyText.contentEditable = isOfficer;
-    officerTools.hidden = !isOfficer;
+    officerTools.hidden = isOfficer;
     console.log("Officer tools shown is NOT:", isOfficer);
 
 
